@@ -2,46 +2,52 @@ const totalMonitors = document.getElementById("total-monitors");
 
 const monitorsBody = document.getElementById("monitors-body");
 
-
 function renderMonitors(monitors) {
+  monitorsBody.replaceChildren();
 
-    monitorsBody.replaceChildren();
+  monitors.forEach((monitor) => {
+    const row = document.createElement("tr");
 
-    monitors.forEach((monitor) => {
+    // اسم الموقع
+    const nameCell = document.createElement("td");
+    nameCell.textContent = monitor.name;
+    row.appendChild(nameCell);
 
-        const row = document.createElement('tr');
+    // رابط الموقع
+    const urlCell = document.createElement("td");
+    urlCell.textContent = monitor.url;
+    row.appendChild(urlCell);
 
-        // اسم الموقع
-        const nameCell = document.createElement('td');
-        nameCell.textContent = monitor.name;
-        row.appendChild(nameCell);
+    // حالة المراقبة
+    const statusCell = document.createElement("td");
+    statusCell.textContent = monitor.is_active === 1 ? "Pending" : "Paused";
+    row.appendChild(statusCell);
 
-        // رابط الموقع
-        const urlCell = document.createElement('td');
-        urlCell.textContent = monitor.url;
-        row.appendChild(urlCell);
+    // سرعة الاستجابة
+    const responseCell = document.createElement("td");
+    responseCell.textContent = "—";
+    row.appendChild(responseCell);
 
-        // حالة المراقبة
-        const statusCell = document.createElement('td');
-        statusCell.textContent =
-            monitor.is_active === 1 ? 'Pending' : 'Paused';
-        row.appendChild(statusCell);
+    // أزرار التحكم
+    const actionsCell = document.createElement("td");
 
-        // سرعة الاستجابة
-        const responseCell = document.createElement('td');
-        responseCell.textContent = '—';
-        row.appendChild(responseCell);
+    const deleteBtn = document.createElement("button");
 
-        // أزرار التحكم
-        const actionsCell = document.createElement('td');
-        actionsCell.textContent = '—';
-        row.appendChild(actionsCell);
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-button";
 
-        // إضافة الصف الكامل للجدول
-        monitorsBody.appendChild(row);
-
+    deleteBtn.addEventListener("click", () => {
+      deleteMonitor(monitor.id);
     });
 
+    actionsCell.appendChild(deleteBtn);
+
+    row.appendChild(actionsCell);
+
+    // إضافة الصف الكامل للجدول
+    monitorsBody.appendChild(row);
+  });
 }
 
 
@@ -129,4 +135,52 @@ monitorForm.addEventListener("submit", async (event) => {
     submitBtn.disabled = false;
   }
 });
+
+
+
+
+async function deleteMonitor(id) {
+
+    const confirmed = window.confirm(
+        'Are you sure you want to delete this monitor and its history?'
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/monitors/${id}`,
+            {
+                method: 'DELETE'
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Failed to delete monitor');
+        }
+
+        // تحديث الجدول والعداد بعد الحذف
+        await loadMonitors();
+
+    } catch (error) {
+
+        alert('Unable to delete monitor');
+
+        console.error(error);
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
 loadMonitors();

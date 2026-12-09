@@ -106,6 +106,49 @@ const monitor = db.prepare (`
 
 });
 
+
+
+
+app.delete('/api/monitors/:id', (req, res) => {
+
+    const id = Number(req.params.id);
+
+    // التأكد من صحة معرّف الموقع
+    if (!Number.isSafeInteger(id) || id <= 0) {
+
+        return res.status(400).json({
+            error: 'Invalid monitor ID'
+        });
+
+    }
+
+    const db = req.app.locals.db;
+
+    // حذف الموقع المطلوب
+    const statement = db.prepare(`
+        DELETE FROM monitors
+        WHERE id = ?
+    `);
+
+    const result = statement.run(id);
+
+    // التأكد إن الموقع موجود
+    if (result.changes === 0) {
+
+        return res.status(404).json({
+            error: 'Monitor not found'
+        });
+
+    }
+
+    return res.status(204).end();
+
+});
+
+
+
+
+
 // التعامل مع المسارات غير الموجودة
 app.use((req, res) => {
   res.status(404).json({

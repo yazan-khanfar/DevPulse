@@ -259,3 +259,21 @@ body {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+
+
+
+.delete-button {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-button:hover {
+    background-color: #dc2626;
+    color: white;
+}
