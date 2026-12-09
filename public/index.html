@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevPulse | Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <h2 class="brand">DevPulse</h2>
+
+        <nav class="navigation">
+          <a href="/" class="nav-link active"> Overview </a>
+
+          <a href="#monitors" class="nav-link"> Monitors </a>
+
+          <a href="#incidents" class="nav-link"> Incidents </a>
+
+          <a href="#reports" class="nav-link"> Reports </a>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="page-header">
+          <div>
+            <h1>Overview</h1>
+
+            <p>Monitor your websites and services.</p>
+          </div>
+
+          <button type="button" class="primary-button" id="add-monitor-btn">
+            + Add Monitor
+          </button>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <h3>Total monitors</h3>
+
+            <p id="total-monitors">0</p>
+          </article>
+          <article class="stat-card">
+    <h3>Online</h3>
+    <p id="online-monitors">—</p>
+</article>
+
+<article class="stat-card">
+    <h3>Offline</h3>
+    <p id="offline-monitors">—</p>
+</article>
+
+<article class="stat-card">
+    <h3>Average uptime</h3>
+    <p id="average-uptime">—</p>
+</article>
+        </section>
+
+        <section class="monitors-section">
+          <h2>Monitored Services</h2>
+
+          <table class="monitors-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Status</th>
+                <th>Response Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="monitors-body"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="monitor-dialog" class="monitor-dialog">
+      <h2>Add Monitor</h2>
+
+      <p>Add a website or API to monitor.</p>
+
+      <form id="monitor-form">
+        <div class="form-group">
+
+    <label for="monitor-name">Monitor name</label>
+
+    <input
+        type="text"
+        id="monitor-name"
+        name="name"
+        placeholder="e.g. GitHub"
+        required
+    >
+
+    <input 
+    type=" url"
+    id="monitor-url"
+    name="url"
+    placeholder="https://example.com"
+    label="Website URL"
+    required
+    >
+
+    <p id="form-error"
+   class="form-error"
+   role="alert"></p>
+
+<div class="form-actions">
+
+    <button type="button"
+            id="cancel-monitor-btn"
+            class="secondary-button">
+
+        Cancel
+
+    </button>
+
+    <button type="submit"
+            class="primary-button">
+
+        Add Monitor
+
+    </button>
+
+</div>
+
+</div>
+      </form>
+    </dialog>
+
+    <script src="/js/main.js"></script>
+  </body>
+</html>
